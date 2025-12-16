@@ -133,9 +133,9 @@ class Game:
         
         player_img = self.renderer.assets.load_image("player/player_idle.png")
         inv = Inventory()
-        inv.add_item(1, 100)  # Grass
-        inv.add_item(3, 100)  # Stone
-        inv.add_item(5, 100)  # Wood
+        inv.add_item(1, 64)  # Grass
+        inv.add_item(3, 64)  # Stone
+        inv.add_item(5, 64)  # Wood
         inv.add_item(17, 1)   # Wooden Sword
         
         self.player_entity = self.ecs.create_entity(
