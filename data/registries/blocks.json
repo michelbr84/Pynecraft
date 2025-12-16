@@ -1,0 +1,153 @@
+{
+    "air": {
+        "id": 0,
+        "name": "Air",
+        "solid": false,
+        "transparent": true
+    },
+    "grass": {
+        "id": 1,
+        "name": "Grass",
+        "solid": true,
+        "texture": "grass.png"
+    },
+    "dirt": {
+        "id": 2,
+        "name": "Dirt",
+        "solid": true,
+        "texture": "dirt.png"
+    },
+    "stone": {
+        "id": 3,
+        "name": "Stone",
+        "solid": true,
+        "texture": "stone.png"
+    },
+    "water": {
+        "id": 4,
+        "name": "Water",
+        "solid": true,
+        "liquid": true,
+        "texture": "water.png",
+        "collider": false
+    },
+    "wood": {
+        "id": 5,
+        "name": "Wood",
+        "solid": true,
+        "texture": "wood.png"
+    },
+    "leaves": {
+        "id": 6,
+        "name": "Leaves",
+        "solid": true,
+        "time_to_break": 0.2,
+        "texture": "leaves.png"
+    },
+    "sand": {
+        "id": 7,
+        "name": "Sand",
+        "solid": true,
+        "texture": "sand.png"
+    },
+    "bedrock": {
+        "id": 8,
+        "name": "Bedrock",
+        "solid": true,
+        "texture": "bedrock.png",
+        "unbreakable": true
+    },
+    "plank": {
+        "id": 10,
+        "name": "Plank",
+        "solid": true,
+        "texture": "plank.png"
+    },
+    "table": {
+        "id": 11,
+        "name": "Crafting Table",
+        "solid": true,
+        "texture": "table.png"
+    },
+    "coal": {
+        "id": 12,
+        "name": "Coal Ore",
+        "solid": true,
+        "texture": "coal.png"
+    },
+    "iron": {
+        "id": 13,
+        "name": "Iron Ore",
+        "solid": true,
+        "texture": "iron.png"
+    },
+    "gold": {
+        "id": 14,
+        "name": "Gold Ore",
+        "solid": true,
+        "texture": "gold.png"
+    },
+    "diamond": {
+        "id": 15,
+        "name": "Diamond Ore",
+        "solid": true,
+        "texture": "diamond.png"
+    },
+    "torch": {
+        "id": 16,
+        "name": "Torch",
+        "solid": false,
+        "texture": "torch.png",
+        "light_level": 14
+    },
+    "wooden_sword": {
+        "id": 17,
+        "name": "Wooden Sword",
+        "solid": false,
+        "texture": "sword_wood.png",
+        "tool": true,
+        "damage": 2
+    },
+    "stone_sword": {
+        "id": 18,
+        "name": "Stone Sword",
+        "solid": false,
+        "texture": "sword_stone.png",
+        "tool": true,
+        "damage": 3
+    },
+    "iron_sword": {
+        "id": 19,
+        "name": "Iron Sword",
+        "solid": false,
+        "texture": "sword_iron.png",
+        "tool": true,
+        "damage": 4
+    },
+    "diamond_sword": {
+        "id": 20,
+        "name": "Diamond Sword",
+        "solid": false,
+        "texture": "sword_diamond.png",
+        "tool": true,
+        "damage": 5
+    },
+    "rotten_flesh": {
+        "id": 21,
+        "name": "Rotten Flesh",
+        "solid": false,
+        "texture": "rotten_flesh.png"
+    },
+    "raw_meat": {
+        "id": 22,
+        "name": "Raw Meat",
+        "solid": false,
+        "texture": "raw_meat.png"
+    },
+    "stick": {
+        "id": 23,
+        "name": "Stick",
+        "solid": false,
+        "texture": "stick.png"
+    }
+}

@@ -1,0 +1,99 @@
+Aqui está um **resumo do que existia no *Minecraft Java Edition Beta 1.3*** (lançado em **22 de fevereiro de 2011**) — focado em **blocos, entidades e mobs** da época. ([Minecraft Wiki][1])
+
+---
+
+## 🧱 **Blocos (principais disponíveis no jogo)**
+
+### ⭐ **Principais blocos que já existiam no Beta 1.3**
+
+*(a lista completa seria enorme — aqui estão os blocos que já faziam parte do jogo até essa versão, incluindo adições e os blocos básicos presentes na geração do mundo Beta)*
+
+**Blocos de construção / natureza**
+
+* **Pedra**, **Grama**, **Terra**
+* **Areia**, **Cascalho**
+* **Madeira** (diversas variações de troncos e tábuas)
+* **Folhas**, **Saplings** (mudas de árvores)
+* **Água** e **Lava**
+* **Areia da Alma**, **Netherrack** (do Nether, já existentes na época)
+* **Obsidiana**
+* **Minérios:** Carvão, Ferro, Diamante, Redstone, Lápis-lazúli, Ouro
+
+**Novos blocos adicionados especificamente em Beta 1.3**
+
+* **Cama** (permite dormir e alterar ponto de spawn)
+* **Repetidor de Redstone** (redstone repeater)
+* **Slabs (meia-camada)**:
+
+  * Pedra
+  * Madeira
+  * Arenito
+    *(essas foram adições listadas para essa versão)* ([Minecraft Wiki][2])
+
+**Redstone e mecânicas**
+
+* **Pó de redstone**
+* **Tochas de redstone**
+* **Placas de pressão**
+* **Portas, escadas, trilhos, pistões** — muitos desses já existiam em versões Beta anteriores ou foram chegando ao longo da fase Beta.
+
+*(Tudo acima fazia parte da geração normal de mundo até aquela fase da Beta e incluía blocos básicos de construção, ambientes, decoração e redstone.)*
+
+---
+
+## 🪟 **Entidades não-mob (não são criaturas)**
+
+Estes são objetos que aparecem no mundo mas não são mobs com IA:
+
+* **Quadros (Paintings)** — imagens que podem ser colocadas nas paredes. ([Minecraft Wiki][2])
+
+---
+
+## 👾 **Mobs (criaturas com IA que andam/atua no jogo)**
+
+Na versão **Beta 1.3** *não foram adicionados mobs novos nessa versão em si* — mas todas as criaturas do Beta existentes até então continuavam presentes. ([gamergeeks.net][3])
+
+Esses mobs, já presentes no Beta e que você encontraria no mundo Beta 1.3, incluem:
+
+### 🐐 **Mobs passivos / neutros**
+
+* **Porcos**
+* **Vacas**
+* **Ovelhas**
+* **Galinha**
+  *(estes aparecem na superfície durante o dia e não atacam o jogador.)*
+
+### 👹 **Mobs hostis**
+
+* **Zumbi**
+* **Esqueleto**
+* **Creeper** *(icônico mob hostil que explode — originalmente adicionado bem antes, durante a pré-alpha)* ([Wikipedia][4])
+* **Aranha**
+* **Slime** *(mobs verdes que pulam em certas áreas)*
+* **Enderman** *(se já presente no Beta — Endermen começaram a aparecer em versões Beta por volta de Beta 1.8 “Adventure Update”, mas em Beta 1.3 eram raros ou ausentes dependendo da sub-versão)*
+
+### 👑 **Outros mobs já existentes na fase Beta**
+
+* **Esqueleto com Arco**
+* **Aranha Caveira (“Cave Spider”)** *(geralmente em mineshafts — pode ter aparecido um pouco depois, dependendo da build)*
+* **Ghast / Blazes / Magma Cube / Nether Mobs** *(estes podem aparecer no Nether se você viajar lá — Nether já existia no Beta e tinha seus próprios hostis.)*
+
+*(A lista de mobs acima é a que normalmente existia em versões Beta similares — a Wiki oficial não detalha exatamente quais mobs estavam habilitados **especificamente** em Beta 1.3, mas eles continuavam sendo os básicos do Beta até essa versão, com restrições dependendo do mundo e bioma.)*
+
+---
+
+## 🎮 **Resumo**
+
+**No *Minecraft Beta 1.3*** você tinha:
+✅ Um conjunto completo de blocos naturais, de construção e redstone que formavam o mundo Beta. ([Minecraft Wiki][2])
+✅ Novos blocos adicionados nessa versão: cama, repetidores e slabs. ([Minecraft Wiki][2])
+✅ Mobs típicos do Beta (passivos e hostis) funcionando normalmente — sem mobs novos especificamente adicionados na Beta 1.3. ([gamergeeks.net][3])
+
+---
+
+Se quiser, posso gerar **uma lista completa de todos os blocos existentes em Beta 1.3 separada por categorias** (construção, redstone, itens decorativos, ambientes etc.).
+
+[1]: https://minecraft.fandom.com/wiki/Java_Edition_Beta_1.3 "Java Edition Beta 1.3 – Minecraft Wiki"
+[2]: https://minecraft.fandom.com/wiki/Java_Edition_Beta_1.3?utm_source=chatgpt.com "Java Edition Beta 1.3 - Minecraft Wiki - Fandom"
+[3]: https://www.gamergeeks.net/apps/minecraft/list-of-new-mobs-in-1.3-java-edition?utm_source=chatgpt.com "List of new Minecraft mobs added in 1.3 java edition"
+[4]: https://en.wikipedia.org/wiki/Creeper_%28Minecraft%29?utm_source=chatgpt.com "Creeper (Minecraft)"

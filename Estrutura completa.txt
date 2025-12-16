@@ -1,0 +1,406 @@
+Abaixo vai uma **estrutura “completa” (bem modular)** para um *Minecraft Beta 1.3 2D top-down* em Python, usando **muitas bibliotecas** (sem virar um Frankenstein impossível de manter). A ideia é: **núcleo do jogo pequeno**, e bibliotecas para **ECS, física, pathfinding, áudio, UI, serialização, save, profiling, logging, CLI**, etc.
+
+---
+
+## Stack de bibliotecas (bem recheada)
+
+**Runtime / Engine**
+
+* `pygame-ce` (janela, input, render 2D)
+* `pysdl2` (opcional; alternativa para alguns subsistemas, mas eu manteria só pygame)
+* `PyOpenGL` (opcional: render mais rápido; pode ser “fase 2”)
+
+**Arquitetura**
+
+* `esper` (ECS – Entity Component System)
+* `pydantic` (configs, validação de dados)
+* `dependency-injector` (injeção de dependência opcional)
+
+**Mundo / Procedural**
+
+* `noise` (Perlin/Simplex para biome/altura)
+* `numpy` (arrays, chunking rápido)
+* `numba` (opcional: acelerar geração/meshing de tiles)
+* `networkx` (opcional: grafos pra análise de regiões/cavernas)
+
+**Pathfinding / AI**
+
+* `pathfinding` (A*, Dijkstra)
+* `numpy` (grid cost maps)
+* `scikit-image` (opcional: operações em mapas/camadas)
+
+**Física e colisão**
+
+* `pymunk` (chipmunk2D – colisões, sensores, “hitboxes”)
+
+**UI / HUD / Menus**
+
+* `pygame_gui` (UI pronta) **ou** `imgui-bundle` (Dear ImGui)
+* `rich` (debug overlays no terminal)
+
+**Áudio**
+
+* `pygame.mixer` (simples) **ou** `pyglet`/`sdl2` (mais controle)
+* `pydub` (pipeline de áudio offline; não obrigatório no runtime)
+
+**Saves / Banco**
+
+* `sqlite3` (built-in) + `sqlalchemy` (ORM) **ou** `peewee`
+* `msgpack` (save binário rápido) + `zstandard` (compressão)
+* `orjson` (json rápido pra configs)
+
+**Rede (opcional)**
+
+* `websockets` (MP simples)
+* `aiohttp` (API/launcher/asset server)
+
+**Ferramentas**
+
+* `typer` (CLI: gerar mundo, rodar servidor, pack assets)
+* `loguru` (logging bonito)
+* `watchdog` (hot-reload de assets durante dev)
+* `pytest` + `hypothesis` (testes e property-based)
+* `cProfile`/`pyinstrument` (profiling)
+* `ruff`/`black`/`mypy` (qualidade)
+
+---
+
+## Estrutura de pastas (projeto “grande”, mas coerente)
+
+```text
+mc2d/
+  pyproject.toml
+  README.md
+  assets/
+    sprites/
+      tiles/
+      mobs/
+      player/
+      ui/
+    audio/
+      sfx/
+      music/
+    fonts/
+    shaders/               # se usar OpenGL no futuro
+  data/
+    registries/
+      blocks.json
+      items.json
+      mobs.json
+      crafting.json
+      sounds.json
+  saves/
+  tools/
+    pack_assets.py
+    gen_world_preview.py
+  src/
+    mc2d/
+      __init__.py
+      main.py              # entry point do jogo
+      bootstrap.py         # container/DI, config, services
+
+      core/
+        clock.py
+        events.py          # event bus
+        signals.py         # pub/sub leve
+        state_machine.py   # menus, jogo, pause
+        config.py          # pydantic settings
+        logging.py         # loguru setup
+        profiler.py
+
+      engine/
+        game.py
+        window.py
+        input.py
+        renderer.py        # draw tilemap, sprites, debug
+        camera.py
+        audio.py
+        ui.py              # pygame_gui/imgui
+
+      ecs/
+        world.py           # wrapper do esper
+        components.py
+        systems/
+          movement.py
+          animation.py
+          combat.py
+          drops.py
+          ai.py
+          pathfinding.py
+          physics.py
+          interaction.py
+          hunger_sleep.py
+          sound_fx.py
+          particles.py
+
+      world/
+        seed.py
+        chunk.py
+        chunk_store.py      # cache + eviction (LRU)
+        generation/
+          biomes.py
+          noise_layers.py
+          overworld.py
+          caves.py
+          ores.py
+          structures.py     # árvores, lagos, etc
+        tilemap.py          # grid -> render layers
+        lighting.py         # opcional (fake 2D)
+        navgrid.py          # grade de navegação p/ A*
+
+      gameplay/
+        inventory.py
+        crafting.py
+        recipes.py
+        blocks.py           # registry + comportamentos
+        items.py
+        mining.py
+        placing.py
+        tools.py
+        beds_spawn.py
+        redstone/
+          signals.py
+          components.py
+          simulator.py      # update ticks
+          repeater.py
+
+      mobs/
+        registry.py
+        spawner.py
+        behaviors/
+          zombie.py
+          skeleton.py
+          creeper.py
+          spider.py
+          slime.py
+          passive.py
+
+      persistence/
+        save_manager.py
+        schema.py           # sqlalchemy models
+        serializers.py      # msgpack/orjson
+        compression.py      # zstd
+
+      net/                  # opcional
+        protocol.py
+        server.py
+        client.py
+
+      debug/
+        overlay.py
+        console.py
+        cheats.py
+
+  tests/
+    test_generation.py
+    test_inventory.py
+    test_redstone.py
+```
+
+---
+
+## “Contrato” de execução (o loop do jogo)
+
+**Separação clara:**
+
+* `FixedUpdate` (ticks constantes): física, AI, redstone, spawners
+* `Update` (frame-rate): input, animação, câmera, UI
+* `Render`: desenha camadas (chão → objetos → entidades → UI)
+
+---
+
+## Registries (base do conteúdo “Minecraft-like”)
+
+Tudo que é “conteúdo” vem de JSON (ou msgpack) em `data/registries/`.
+
+Exemplo `blocks.json` (simplificado):
+
+```json
+{
+  "grass": {"id": 1, "solid": true, "tile": "tiles/grass.png", "break_sfx": "dig_grass"},
+  "stone": {"id": 2, "solid": true, "tile": "tiles/stone.png", "break_sfx": "dig_stone"},
+  "water": {"id": 9, "solid": false, "tile": "tiles/water.png", "liquid": true}
+}
+```
+
+Isso te permite **“ter Beta 1.3”** sem entupir o código de if/else.
+
+---
+
+## Chunks e Tilemap (o coração do desempenho)
+
+* Mundo infinito “na prática” (ou grande) dividido em **chunks** (ex.: `32x32` tiles).
+* Cada chunk guarda camadas:
+
+  * `ground` (grama/areia)
+  * `block` (pedra, tronco, minério)
+  * `decor` (flores, grama alta – opcional)
+* Cache com LRU: carrega chunks perto da câmera, descarrega longe.
+
+Com `numpy`:
+
+* `chunk.blocks` = `np.ndarray(shape=(32, 32), dtype=np.uint16)`
+* IDs mapeiam para registry.
+
+---
+
+## ECS (esper) – como ficam as entidades
+
+**Componentes típicos:**
+
+* `Position(x, y)`
+* `Velocity(dx, dy)`
+* `Sprite(asset_id, frame, dir)`
+* `Collider(shape_id)` (pymunk)
+* `Health(hp, max_hp)`
+* `AIState(type, target, timers)`
+* `Inventory(slots)`
+* `MobTag(kind)` (zombie, cow…)
+* `PlayerTag()`
+
+**Sistemas:**
+
+* `InputSystem` (apenas player)
+* `MovementSystem` (velocidade + colisão)
+* `AISystem` (decide intenção)
+* `PathfindingSystem` (A* sob demanda)
+* `CombatSystem` (hit, dano, knockback)
+* `SpawnerSystem` (mobs por biome/noite)
+* `MiningSystem` / `PlacingSystem`
+* `SoundFxSystem`
+
+---
+
+## Exemplo de esqueleto mínimo (entrypoint)
+
+```python
+# src/mc2d/main.py
+from mc2d.bootstrap import build_app
+
+def main():
+    app = build_app()
+    app.run()
+
+if __name__ == "__main__":
+    main()
+```
+
+```python
+# src/mc2d/engine/game.py
+class GameApp:
+    def __init__(self, services):
+        self.s = services
+        self.running = True
+
+    def run(self):
+        while self.running:
+            dt = self.s.clock.tick()
+            self.s.state_machine.update(dt)        # menus/jogo
+            self.s.renderer.render()               # draw
+```
+
+---
+
+## CLI com Typer (ferramenta real de projeto)
+
+```python
+# tools/pack_assets.py
+import typer
+app = typer.Typer()
+
+@app.command()
+def pack():
+    """Empacota assets e registries em msgpack+zstd."""
+    print("packing...")
+
+if __name__ == "__main__":
+    app()
+```
+
+---
+
+## O “GDD” (versão curta, mas completo o suficiente)
+
+### 1) Visão
+
+* Sandbox survival top-down 2D com seed.
+* Loop: explorar → coletar → craftar → construir → sobreviver aos mobs.
+
+### 2) Mundo
+
+* Procedural por seed:
+
+  * noise para biomes e distribuição de minérios
+  * cavernas (noise threshold)
+  * árvores/lagos/estruturas simples
+
+### 3) Player
+
+* Movimentação 4 direções
+* Inventário + hotbar
+* Mining/placing por tile
+* Vida + fome/sono (sono via bed: Beta 1.3 tem cama)
+
+### 4) Mobs (Beta-like)
+
+* Passivos: vaca, porco, ovelha, galinha
+* Hostis: zumbi, esqueleto, aranha, creeper, slime
+* Spawning por regras simples (noite/biome)
+
+### 5) Crafting
+
+* Tabela 2D (grid) ou menu simplificado
+* Receitas via registry `crafting.json`
+
+### 6) Redstone (escopo controlado)
+
+* Sinais/ticks discretos
+* Repeater (Beta 1.3) + redstone wire + torch
+* Simulação por “fila de eventos” (não simular o mundo todo a cada frame)
+
+### 7) Saves
+
+* Estado do mundo por chunk (IDs + metadados)
+* Estado do player e inventário
+* Persistência: `sqlite` (índice + metadados) + blobs `msgpack+zstd`
+
+---
+
+## Estimativas de “quantas coisas” (pra planejar)
+
+Para um “Beta 1.3 2D” **jogável** sem tentar copiar 100% do original:
+
+**Imagens**
+
+* Tiles básicos (overworld + ores + líquidos + construção + redstone): ~80–140
+* Player (4 dir × 3 frames + ações): ~20–40
+* Mobs (10–20 frames cada, 9 mobs): ~90–180
+* UI/ícones: ~60–120
+  **Total:** ~250–480 sprites (bem realista)
+
+**Sons**
+
+* Passos (3–6 superfícies) + mining/placing (6–12) + UI (10)
+* Mobs (5 hostis + 4 passivos, 2–5 sons cada)
+* Ambientes (dia/noite/caverna) + música (3–6 faixas)
+  **Total:** ~60–120 SFX + 3–6 músicas
+
+---
+
+## Se você quiser “o máximo de bibliotecas” sem perder o controle
+
+O truque é usar bibliotecas **por domínio** (UI, ECS, física, geração, persistence) e manter:
+
+* **Registries data-driven**
+* **Chunks + numpy**
+* **ECS para lógica**
+* **pymunk só para colisão de entidades** (não para tiles)
+* **Ferramentas CLI separadas** (não misturar tooling com runtime)
+
+Se você me disser:
+
+1. resolução (16x16 ou 32x32),
+2. chunk size (32 ou 64),
+3. e se quer *crafting grid* fiel ou menu simplificado,
+
+eu monto um **template de repositório** com arquivos base (já “rodando” com janela, câmera, chunk streaming, player andando e quebrando/colocando tile).

@@ -1,0 +1,20 @@
+
+[project]
+name = "pynecraft"
+version = "0.1.0"
+description = "A 2D top-down Minecraft clone in Python"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pygame-ce>=2.4.0",
+    "esper>=3.0",
+    "pydantic>=2.0",
+    "numpy>=1.20",
+    "pymunk>=6.0",
+    "pygame_gui>=0.6.0",
+    "noise>=1.2.0"
+]
+
+[tool.setuptools]
+packages = ["mc2d"]
+package-dir = {"" = "src"}

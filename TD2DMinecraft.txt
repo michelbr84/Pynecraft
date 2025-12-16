@@ -1,0 +1,221 @@
+Aqui está uma **visão prática e concreta de como seria uma versão *top-down 2D*** (estilo Pokémon) **baseada no *Minecraft Java Edition Beta 1.3*** — incluindo quais recursos seriam necessários, uma estimativa de **imagens e sons**, e um **resumo de como poderia ser um GDD (Game Design Document)** para esse projeto.
+
+---
+
+# 🎮 *Minecraft Beta 1.3* — Versão Top-Down 2D (estilo Pokémon)
+
+Essa versão imaginária transforma o sandbox 3D de *Minecraft Beta 1.3* em um jogo de mundo 2D com visão superior, mantendo o espírito de exploração, coleta de recursos, construção e interação com mobs. A base de conteúdo é a do *Beta 1.3*, que inclui coisas como **beds, redstone repeaters, slabs**, geração de mundo com seed etc. ([Minecraft Wiki][1])
+
+---
+
+## 🗺️ VISÃO GERAL
+
+**Gênero:** Ação-Aventura / Sobrevivência top-down 2D
+**Plataformas alvo:** PC, Mobile (opcional)
+**Estilo artístico:** Pixel art (baixa resolução, inspirado em Pokémon + Minecraft clássico)
+**Foco de gameplay:**
+
+* Exploração procedural com seed
+* Coleta de blocos
+* Crafting e construção de base
+* Interação com mobs clássicos (hostis e passivos)
+
+---
+
+# 🎯 Mecânicas Principais
+
+### 🪓 1. Mundo e Geração
+
+* O mundo é gerado proceduralmente com **seed**, permitindo mundos repetíveis com a mesma seed. ([Minecraft Wiki][2])
+* Mapas 2D compostos de **tiles** representando cada bloco.
+
+---
+
+## 🧱 Conteúdo do jogo (recursos principais do Beta)
+
+**Blocos básicos (tiles):**
+Incluem (mas não limitado a):
+
+* **Terreno:** grama, terra, pedra, areia
+* **Minérios:** carvão, ferro, diamante, redstone, lapis-lazuli
+* **Ambiente:** água, lava, árvores (tronco + folhas)
+* **Redstone:** pó de redstone, repetidores
+* **Construção:** camas, slabs (meia-camada) ([Minecraft Wiki][1])
+
+*(obs.: essa é uma versão simplificada do conteúdo completo — o jogo original tinha centenas de blocos e itens, mas o Beta 1.3 já tinha um conjunto substancial deles)*
+
+---
+
+## 👾 Mobs (criaturas NPC)
+
+No *Beta 1.3* não houve mobs novos adicionados especificamente nessa versão, mas o jogo já continha criaturas comuns de Beta anteriores (não incluindo Enderman, que veio mais tarde). ([gamergeeks.net][3])
+
+**Mobs que precisariam sprites/anim:**
+
+* **Passivos:**
+
+  * Ovelha
+  * Vaca
+  * Porco
+  * Galinha
+
+* **Hostis:**
+
+  * Zumbi
+  * Esqueleto
+  * Aranha
+  * Creeper *(muito característico mesmo nessa época)* ([gamergeeks.net][3])
+  * Slime
+
+*(Podemos ignorar Enderman para essa versão, já que foi adicionado depois da Beta 1.3)*
+
+---
+
+# 🎨 Estimativa de Arte (imagens/sprites)
+
+## 🧍‍♂️ Personagem
+
+* **Jogador:**
+
+  * 4 direções × 3 frames de animação = **12 sprites**
+
+## 🌳 Blocos / Tiles (pixel art)
+
+Supondo arte modular por tile (16×16 ou 32×32):
+
+* **Terreno (tiles):**
+
+  * Grama, Terra, Pedra, Areia, Água, Lava
+  * Árvores (tronco + folhas), Folhas isoladas
+    **~ 10–15 tiles**
+
+* **Minérios & Itens de chão:**
+
+  * Carvão, Ferro, Diamante, Redstone, Lapis-lazuli
+    **~ 5 sprites**
+
+* **Construção & Redstone:**
+
+  * Camas, repetidor de redstone, slabs variados
+    **~ 6 sprites**
+
+Total aproximado de **40–60 tiles básicos** para o mundo.
+
+## 👾 Mobs
+
+Cada mob com animações (idle + movimento + ação):
+
+* 6 mobs × ~4 sprites = **~24 sprites**
+
+## 🎒 UI & Ícones
+
+* Ícones para inventário, ferramentas, barra de vida/energia, menus
+  **~ 30–50 sprites**
+
+**Total de sprites 2D estimado:** **~120–150 imagens** (sprites únicos + variações)
+
+---
+
+# 🔊 Sons (SFX + Música)
+
+### 🎵 Música
+
+1. Música ambiente principal
+2. Música de caverna
+3. Música de combate
+
+### 🎧 Efeitos sonoros
+
+* Passos (diferentes para grama/areia)
+* Mineração de bloco
+* Construção / colocação de bloco
+* Mobs (zumbi, esqueleto, creeper hissing/init, slime splat)
+* Batidas de coração, dano
+* Interação (abrir inventário, craft etc.)
+
+**Total de sons:** ~30–50 efeitos + **3-5 trilhas musicais**
+
+---
+
+# 📄 Estrutura de um GDD (resumo)
+
+---
+
+## 1) **Título**
+
+**Minecraft Beta 1.3 – 2D Edition**
+
+---
+
+## 2) **Conceito**
+
+Um jogo de exploração e sobrevivência em perspectiva top-down 2D inspirado no *Minecraft Java Edition Beta 1.3*, com mundo gerado proceduralmente por seed.
+
+---
+
+## 3) **Jogabilidade**
+
+### ✔ Mecânicas
+
+* Geração procedural por seed
+* Sistema de coleta/crafting/construção
+* Interação com mobs e combate
+
+### ✔ Controles
+
+* WASD ou direcional
+* Ação/Interagir
+* Inventário
+* Menu Crafting
+
+---
+
+## 4) **Arte**
+
+* Pixel art estilo 2D
+* Tileset modular
+* Animações simples para movimentação
+
+---
+
+## 5) **Áudio**
+
+* Temas musicais ambientais
+* Efeitos para mineração, mobs, UI
+
+---
+
+## 6) **Técnico**
+
+* Tilemap 2D grid-based
+* Seed para geração (repetível)
+* Sistema de colisão e vida
+
+---
+
+## 7) **Resumo de Recursos**
+
+| Categoria                    | Estimativa               |
+| ---------------------------- | ------------------------ |
+| Sprites (blocos/mobs/UI)     | ~150 imagens             |
+| Sprite animação jogador/mobs | ~36–50 frames            |
+| Sons                         | ~30–50 SFX + 3–5 trilhas |
+
+---
+
+## 8) **Escopo Inicial**
+
+Fase Alpha:
+
+* Mundo 2D com geração procedural
+* Player movement + mineração/construção
+* Mobs básicos funcionando
+* Inventário simples
+
+---
+
+Se quiser, posso te gerar **um protótipo de tileset 2D e uma paleta de cores** inspirados no Beta 1.3 para começar a arte!
+
+[1]: https://minecraft.fandom.com/wiki/Java_Edition_Beta_1.3?utm_source=chatgpt.com "Java Edition Beta 1.3 - Minecraft Wiki - Fandom"
+[2]: https://minecraft.fandom.com/pt/wiki/Edi%C3%A7%C3%A3o_Java_Beta_1.3?utm_source=chatgpt.com "Edição Java Beta 1.3 - Minecraft Wiki - Fandom"
+[3]: https://www.gamergeeks.net/apps/minecraft/list-of-new-mobs-in-1.3-java-edition?utm_source=chatgpt.com "List of new Minecraft mobs added in 1.3 java edition"

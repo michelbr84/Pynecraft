@@ -1,0 +1,94 @@
+A **primeira versão pública de Minecraft** (aquela que saiu em **17 de maio de 2009**, inicialmente chamada de *Minecraft Classic* ou ainda no estágio de *pre-classic / Cave Game*) tinha **muito poucos blocos** comparada às versões atuais.
+
+Segundo registros históricos de blocos nas versões iniciais:
+
+🟫 **Pre-Classic / Classic muito inicial** (primeiras builds publicadas) começou com apenas **3 blocos**: ar, pedra e grama, que eram os únicos blocos existentes no jogo naquele estágio inicial. Esse é considerado o começo real do Minecraft antes dos lançamentos de Survival Test e Alpha. ([Minecraft Wiki][1])
+
+📦 À medida que o jogo evoluiu naquele primeiro mês de desenvolvimento do *Classic*, ele chegou a ter **10 blocos** na versão **0.0.12a**, incluindo água e lava além dos anteriores. ([Minecraft Wiki][1])
+
+🧱 Em versões um pouco mais avançadas de *Classic*-Alpha, o total chegou a **17 blocos** (por exemplo na **0.0.14a**). ([Minecraft Wiki][1])
+
+🔹 Só muito depois, nas versões *Survival Test*, *Indev* e *Alpha* é que o número de blocos foi crescendo gradualmente para dezenas. Por exemplo, em algumas versões iniciais de *Indev/Infdev* há cerca de **47–63 blocos** antes do Beta. ([Minecraft Wiki][1])
+
+**Resumindo:**
+
+* No *primeiro* Minecraft público mesmo (primeiras builds de maio de 2009), o jogo tinha **apenas ~3 blocos** no núcleo inicial. ([Minecraft Wiki][1])
+* Em versões Classic já jogáveis mesmo poucas semanas depois, o total subiu para cerca de **10–17 blocos** antes que um grande crescimento de conteúdo acontecesse nas fases posteriores. ([Minecraft Wiki][1])
+
+Se quiser, posso listar exatamente quais blocos existiam nas primeiras versões Classic!
+
+[1]: https://minecraft.fandom.com/pt/wiki/Bloco/Hist%C3%B3rico?utm_source=chatgpt.com "Bloco/Histórico - Minecraft Wiki - Fandom"
+
+Não — **na primeira versão jogável do *Minecraft Classic* de 2009 não havia animais nem mobs (criaturas móveis)** como conhecemos hoje no Minecraft moderno. A única “entidade” era **o próprio jogador**, e nada mais andava pelo mundo. ([Minecraft Archive][1])
+
+Aqui vai um resumo do que existia (e do que **não** existia) naquela fase inicial:
+
+### 🧍‍♂️ O que tinha
+
+* **O jogador** — você podia ver e, em algumas versões de Classic multiplayer, outros jogadores. ([Minecraft Archive][1])
+* **Blocos** para construir e destruir — mas sem lógica de sobrevivência, inventário complexo ou objetivos. ([Minecraft Archive][1])
+
+### ❌ O que *não* tinha na primeira versão Classic
+
+* **Mobs hostis** (zumbis, esqueletos, creepers etc.) estavam **ausentes**. ([Minecraft Archive][1])
+* **Animais passivos** (como porcos, vacas, ovelhas) também **não existiam ainda** nessa fase. ([g-portal.com][2])
+* **NPCs ou qualquer criatura controlada pelo jogo** — sem AI, sem sons, nada além de blocos e o jogador. ([Minecraft Archive][1])
+
+### 🪓 Quando mobs começaram a aparecer?
+
+Criaturas começaram a ser adicionadas depois, nas fases seguintes de desenvolvimento:
+
+* Em versões *Survival Test* (após Classic), começaram a aparecer mobs como **zumbis, esqueletos, porcos e até os primeiros creepers**. ([Minecraft Wiki][3])
+* O **Creeper**, um dos mobs mais icônicos, foi adicionado mais tarde, em setembro de 2009 numa versão pré-alpha, não na Classic original. ([Wikipedia][4])
+
+❤️‍🔥 Em outras palavras: a versão original era **um sandbox de blocos puro**, só com você e o mundo de blocos — nada de criaturas andando por aí até as fases posteriores do desenvolvimento do jogo. ([Minecraft Archive][1])
+
+Se quiser, posso te contar **quais foram os primeiros mobs pela ordem em que foram adicionados**!
+
+[1]: https://minecraft-archive.fandom.com/wiki/Classic?utm_source=chatgpt.com "Classic - Minecraft Wiki - Fandom"
+[2]: https://www.g-portal.com/wiki/en/minecraft-classic-2/?utm_source=chatgpt.com "Minecraft Classic: We show you the first Minecraft version"
+[3]: https://minecraft.fandom.com/wiki/Java_Edition_Classic?utm_source=chatgpt.com "Java Edition Classic - Minecraft Wiki - Fandom"
+[4]: https://pt.wikipedia.org/wiki/Creeper?utm_source=chatgpt.com "Creeper"
+
+Não — **a forma de seed (ou “semente”) para gerar mundos aleatórios como conhecemos hoje não existia da mesma maneira no *Minecraft Classic* da primeira versão pública em 2009**. ([Minecraft Wiki][1])
+
+### 🧱 Por que?
+
+* **O sistema de geração de mundos que usa seeds numéricas** para criar mundo procedural e repetível é um conceito do Minecraft que aparece mais claramente em versões **Alpha/Beta**, depois do Classic inicial, quando o jogo passou a ter mundos maiores e exploração real de terreno baseado em geração procedural. ([Minecraft Wiki][1])
+* **Na primeira fase (*Minecraft Classic*)**, o mapa era extremamente simples e limitado — muitas vezes apenas um bloco plano ou um mundo pequeno — sem um algoritmo sofisticado de geração procedural como nas versões posteriores. Não havia interface para definir ou reutilizar uma seed nem um terreno complexo baseado nela. ([Minecraft Wiki][1])
+
+### 🧠 O que é uma seed
+
+Uma **seed de mundo** é um valor numérico usado pelo algoritmo procedural para gerar o terreno, com a mesma seed sempre produzindo a mesma topografia, biomas e estruturas. Esse mecanismo passou a ser uma parte central do Minecraft à medida que o jogo evoluiu para Alpha/Beta e para a versão oficial, com mundos praticamente infinitos. ([Minecraft Wiki][2])
+
+### 🕹️ Quando seeds vieram a ser usadas?
+
+* **Alpha / Beta**: já existiam seeds para criar mundos aleatórios e repetir mapas específicos. ([Minecraft Wiki][1])
+* **Versões modernas (Java/Bedrock)**: o sistema de seed está estabilizado e visível no menu de criação de mundos ou via comando `/seed`. ([Minecraft Wiki][2])
+
+📌 **Em resumo:** a ideia de seed existiu desde cedo no Minecraft, mas **no primeiro *Minecraft Classic* de 2009 isso ainda não estava implementado da forma que se usa hoje com mundos enormes e gerados proceduralmente — era algo que só veio a funcionar de verdade em versões posteriores (Alpha/Beta em diante).** ([Minecraft Wiki][1])
+
+Se quiser, posso dizer em **qual versão específica** a seed passou a ser suportada oficialmente!
+
+[1]: https://minecraft.fandom.com/wiki/History_of_world_generation?utm_source=chatgpt.com "History of world generation - Minecraft Wiki - Fandom"
+[2]: https://minecraft.fandom.com/wiki/Seed_%28level_generation%29?utm_source=chatgpt.com "Seed (level generation) - Minecraft Wiki - Fandom"
+
+A **primeira versão de *Minecraft*** em que você podia **colocar manualmente uma seed para gerar mundos aleatórios** foi **durante a fase *Beta*** — bem depois das versões *Classic*, *Indev* e *Infdev*, que tinham geração procedural muito simples ou inexistente. ([Minecraft Wiki][1])
+
+### 🗺️ Linha do tempo resumida
+
+* **Classic / pré-Alpha:** não havia um sistema de mundo procedural avançado nem um campo de seed para o jogador definir. ([Minecraft Wiki][1])
+* **Alpha / Beta:** o mundo começou a ser gerado proceduralmente com mais complexidade, com terreno, biomas e estruturas (como cavernas, árvores, vilas etc.). Foi nessa fase que o sistema de **seed manual** foi introduzido. ([Minecraft Wiki][1])
+* **Java Edition Beta (por volta de *Beta 1.3*):** já era possível **inserir um seed** ao criar um novo mundo, determinando exatamente como o terreno seria gerado — muitos vídeos e registros históricos mostram jogadores usando seeds nessa versão. ([youtube.com][2])
+
+Ou seja:
+
+✅ **Primeira versão com suporte a seed customizada:** **Minecraft Java Edition Beta (por volta de Beta 1.3)** — permitindo que você digitasse um número ou texto para gerar um mundo específico. ([youtube.com][2])
+
+Antes disso, o jogo nem tinha a geração procedural estável que um seed controlável faria sentido. A partir do Beta, seeds se tornaram uma parte essencial da criação de mundos — e desde então o recurso foi mantido e expandido em todas as versões seguintes. ([Minecraft Wiki][1])
+
+Se quiser, posso te dizer também **como era o formato das seeds naquela época** (número, texto, tamanho etc.).
+
+[1]: https://minecraft.fandom.com/wiki/Seed_%28level_generation%29?utm_source=chatgpt.com "Seed (level generation) - Minecraft Wiki - Fandom"
+[2]: https://www.youtube.com/watch?v=vE8nn1UDNec&utm_source=chatgpt.com "Minecraft Beta 1.3 Playing With Seeds"
+
